@@ -44,7 +44,6 @@
 #include "NullLog.h"
 #include "LineIAX2.h"
 #include "EventLoop.h"
-#include "Bridge.h"
 #include "MultiRouter.h"
 #include "ThreadUtil.h"
 #include "MultiRouter.h"
@@ -53,6 +52,7 @@
 #include "TimerTask.h"
 #include "QueueConsumer.h"
 #include "voter/LineVoter.h"
+#include "Bridge.h"
 
 // asl-hub
 #include "service-thread.h"
@@ -68,7 +68,7 @@
 using namespace std;
 using namespace kc1fsz;
 
-static const char* VERSION = "20260404.0";
+static const char* VERSION = "20261222.0";
 static const char* PUBLIC_USER = "radio";
 
 static void sigHandler(int sig);
@@ -139,11 +139,13 @@ int main(int argc, const char** argv) {
     amp::NumberAuthorizerStd sourceVal(getenv("AMP_IAX_ALLOWLIST"));
     // IMPORTANT: The directed POKE feature is turned on here!
     LineIAX2 iax2Channel1(log, traceLog, clock, LINE_ID_IAX, router, &destVal, &sourceVal, 
+        0,
         0, LINE_ID_BRIDGE, PUBLIC_USER, iax2CallSpace, MAX_CALLS);
     router.addRoute(&iax2Channel1, LINE_ID_IAX);
     //iax2Channel0.setTrace(true);
     iax2Channel1.setPrivateKey(getenv("AMP_PRIVATE_KEY"));
-    iax2Channel1.setDNSRoot(getenv("AMP_ASL_DNS_ROOT"));
+    iax2Channel1.setASLDNSRoot(getenv("AMP_ASL_DNS_ROOT"));
+    /*
     if (getenv("AMP_IAX_AUTHMODE")) {
         if (strcmp(getenv("AMP_IAX_AUTHMODE"), "OPEN") == 0) 
             iax2Channel1.setAuthMode(LineIAX2::AuthMode::OPEN);
@@ -152,6 +154,7 @@ int main(int argc, const char** argv) {
         else if (strcmp(getenv("AMP_IAX_AUTHMODE"), "CHALLENGE_ED25519") == 0) 
             iax2Channel1.setAuthMode(LineIAX2::AuthMode::CHALLENGE_ED25519);
     }
+    */
 
     // Determine the address family, defaulting to IPv4
     short iaxAddrFamily = getenv("AMP_IAX_PROTO") != 0 && 

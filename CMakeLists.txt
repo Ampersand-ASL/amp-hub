@@ -53,11 +53,11 @@ add_executable(amp-hub
   amp-core/src/Message.cpp
   amp-core/src/Line.cpp
   amp-core/src/LineIAX2.cpp
+  amp-core/src/LineIAX2_base.cpp
   amp-core/src/IAX2FrameFull.cpp
   amp-core/src/IAX2Util.cpp
   amp-core/src/RegisterTask.cpp
   amp-core/src/StatsTask.cpp
-  amp-core/src/RetransmissionBufferStd.cpp
   amp-core/src/Transcoder_G711_ULAW.cpp
   amp-core/src/Transcoder_SLIN_48K.cpp
   amp-core/src/Transcoder_SLIN_16K.cpp
@@ -78,6 +78,7 @@ add_executable(amp-hub
   amp-core/src/voter/VoterPeer.cpp
   amp-core/src/voter/LineVoter.cpp
   kc1fsz-tools-cpp/src/Common.cpp
+  kc1fsz-tools-cpp/src/TaggedBuffer.cpp
   kc1fsz-tools-cpp/src/NetUtils.cpp
   kc1fsz-tools-cpp/src/MicroDNS.cpp
   kc1fsz-tools-cpp/src/StdPollTimer.cpp
